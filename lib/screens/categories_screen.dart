@@ -4,6 +4,8 @@ import '../models/category.dart';
 import '../widgets/category_card.dart';
 import 'meals_by_category_screen.dart';
 import 'meal_detail_screen.dart';
+import 'favorites_screen.dart';
+import '../services/notification_service.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -46,12 +48,22 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: const Text('Категории јадења'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+              );
+            },
+            tooltip: 'Мои омилени јадења',
+          ),
+          IconButton(
             icon: const Icon(Icons.casino),
             onPressed: () async {
               final meal = await api.fetchRandomMeal();
               Navigator.push(context, MaterialPageRoute(builder: (_) => MealDetailScreen(meal: meal)));
             },
-            tooltip: 'Random meal',
+            tooltip: 'Случајно јаденје',
           ),
         ],
       ),
